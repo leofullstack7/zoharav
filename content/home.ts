@@ -42,8 +42,8 @@ export const banners: Record<
       es: "Consejo para quien firma",
     },
     title: {
-      en: "A decision a board can sign.",
-      es: "Una decisión que un directorio puede firmar.",
+      en: "Global vision. Strategic decisions.",
+      es: "Visión global. Decisiones estratégicas.",
     },
     lede: {
       en: "We read the market, structure the opportunity, and stay through the close. We advise on the resource. We do not operate it.",
@@ -79,6 +79,29 @@ export const banners: Record<
     },
   },
 };
+
+export const worldReel = {
+  kicker: {
+    en: "Global consulting & investment",
+    es: "Consultoría global e inversiones",
+  },
+  titleLead: {
+    en: "Strategic advisory for the sectors that",
+    es: "Asesoría estratégica para los sectores que",
+  },
+  titleAccent: {
+    en: "move the world.",
+    es: "mueven el mundo.",
+  },
+  lede: {
+    en: "Specialists in energy, oil, mining, and natural resources. We advise on investment, expansion, and business transformation decisions with a global perspective.",
+    es: "Especialistas en energía, petróleo, minería y recursos naturales. Asesoramos decisiones de inversión, expansión y transformación empresarial con visión global.",
+  },
+  cta: {
+    en: "Explore our services",
+    es: "Explorar nuestros servicios",
+  },
+} satisfies Record<string, Localized>;
 
 export const trust = [
   {

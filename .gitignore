@@ -48,3 +48,6 @@ next-env.d.ts
 # Supabase Storage — binary photos, never meant to live in the repo (the
 # site now serves them from Storage, not from /public).
 /scripts/.seed-images/
+
+# raw media masters (optimized copies live in public/)
+media-src/

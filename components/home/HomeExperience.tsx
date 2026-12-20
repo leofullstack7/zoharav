@@ -5,6 +5,7 @@ import { ArtOverPhoto } from "@/components/site/ArtOverPhoto";
 import { LiveFrame } from "@/components/motion/LiveFrame";
 import { Reveal } from "@/components/motion/Reveal";
 import { TeamSlider } from "@/components/home/TeamSlider";
+import { WorldReel } from "@/components/home/WorldReel";
 import { banners, chapters, trust } from "@/content/home";
 import { homeServiceCards } from "@/content/navigation";
 import { activeOffices } from "@/content/offices";
@@ -159,6 +160,8 @@ export function HomeExperience({ locale, images }: { locale: string; images: Hom
           <i />
         </div>
       </section>
+
+      <WorldReel locale={locale} />
 
       <section className="chapter trust" id="trust">
         <div className="firm-layout">

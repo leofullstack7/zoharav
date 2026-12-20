@@ -1,0 +1,337 @@
+/* ===== World reel: video band fused under the home hero ===== */
+
+/* The hero's lower edge dissolves into the page ink so the reel can rise out of it. */
+.home-stage > .hero-folio::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 22%;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 0%, rgba(7, 7, 10, 0.6) 50%, #07070a 100%);
+}
+
+.world-reel {
+  --reel-ink: #07070a;
+  --reel-champagne: #e8c38f;
+  --reel-champagne-soft: rgba(232, 195, 143, 0.55);
+  position: relative;
+  z-index: 3;
+  color: #f4f6f9;
+  /* Starts on the hero's ink, ends on the tint the next chapter (.trust) lays over the page. */
+  background: linear-gradient(
+    180deg,
+    var(--reel-ink) 0%,
+    rgba(7, 7, 10, 0.85) 14%,
+    rgba(7, 7, 10, 0) 34%,
+    transparent 72%,
+    rgba(11, 11, 14, 0.72) 100%
+  );
+}
+
+.world-reel-stage {
+  position: relative;
+  overflow: hidden;
+  min-height: clamp(560px, 42.88vw, 946px);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 17%, #000 80%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 17%, #000 80%, transparent 100%);
+  background: url("/video/videomundo-poster.webp") left center / auto 100% no-repeat;
+}
+
+/* Shadow valley straddling the hero/reel join: gives the fusion depth. */
+.world-reel-shadow {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -15vh;
+  height: calc(15vh + 22%);
+  z-index: 4;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 58% 46% at 50% 48%, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.42) 48%, transparent 76%),
+    linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.5) 42%, rgba(0, 0, 0, 0.5) 56%, transparent 100%);
+}
+
+/* Never upscaled past the 2206px master; the near-black edges of the
+   footage melt into the band background on wider screens. */
+.world-reel-video {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 100%;
+  max-width: 2206px;
+  height: 100%;
+  transform: translateX(-50%);
+  object-fit: cover;
+  object-position: left center;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 3%, #000 97%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 3%, #000 97%, transparent 100%);
+}
+
+/* Warm light rim drawn across the join, above the shadow valley. */
+.world-reel-seam {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+.world-reel-seam::before,
+.world-reel-seam::after {
+  content: "";
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(226, 191, 143, 0.12) 18%,
+    var(--reel-champagne-soft) 50%,
+    rgba(226, 191, 143, 0.12) 82%,
+    transparent 100%
+  );
+}
+.world-reel-seam::after {
+  top: -6px;
+  height: 14px;
+  filter: blur(9px);
+  opacity: 0.55;
+  animation: world-reel-rim 7s ease-in-out infinite;
+}
+@keyframes world-reel-rim {
+  0%, 100% { opacity: 0.35; transform: scaleX(0.82); }
+  50% { opacity: 0.7; transform: scaleX(1); }
+}
+
+/* Depth: inner vignette plus a darker right side for the copy. */
+.world-reel-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, transparent 46%, rgba(7, 7, 10, 0.28) 64%, rgba(7, 7, 10, 0.62) 100%),
+    radial-gradient(ellipse 120% 90% at 34% 52%, transparent 52%, rgba(0, 0, 0, 0.55) 100%);
+  box-shadow:
+    inset 0 0 140px 30px rgba(0, 0, 0, 0.6),
+    inset 0 -60px 90px -30px rgba(0, 0, 0, 0.7);
+}
+
+.world-reel-copy {
+  position: absolute;
+  z-index: 6;
+  top: 50%;
+  right: clamp(1.25rem, 3.6vw, 6rem);
+  width: min(30rem, 28.5vw);
+  transform: translateY(-44%);
+}
+
+.world-reel-kicker {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0 0 1.4rem;
+  color: #e6dccb;
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+.world-reel-kicker::before,
+.world-reel-kicker::after {
+  content: "";
+  flex: 1 1 2.4rem;
+  max-width: 4.2rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--reel-champagne-soft));
+}
+.world-reel-kicker::after {
+  background: linear-gradient(90deg, var(--reel-champagne-soft), transparent);
+}
+
+.world-reel-title {
+  margin: 0;
+  font-family: var(--font-bodoni), Didot, "Bodoni MT", serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(2rem, 3.05vw, 3.45rem);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  color: #f6f7fa;
+  text-wrap: balance;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.65), 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+.world-reel-title em {
+  font-style: italic;
+  color: var(--reel-champagne);
+  background: linear-gradient(100deg, #f7e2bd 0%, #e6bd84 42%, #f8e4c2 68%, #dcae72 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 2px 14px rgba(0, 0, 0, 0.55));
+}
+
+.world-reel-lede {
+  margin: 1.35rem 0 0;
+  max-width: 29rem;
+  color: #d5dbe3;
+  font-size: clamp(0.92rem, 1.02vw, 1.04rem);
+  line-height: 1.65;
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.7);
+}
+
+.world-reel-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 1.9rem;
+  padding: 0.95rem 1.55rem;
+  border: 1px solid rgba(226, 191, 143, 0.7);
+  background: rgba(7, 7, 10, 0.35);
+  color: #f2ece2;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-decoration: none;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.8), inset 0 0 0 0 rgba(226, 191, 143, 0);
+  transition:
+    background 0.35s var(--zh-ease, ease),
+    color 0.35s ease,
+    box-shadow 0.45s var(--zh-ease, ease),
+    transform 0.35s var(--zh-ease, ease);
+}
+.world-reel-cta-arrow {
+  display: inline-block;
+  transition: transform 0.35s var(--zh-ease, ease);
+}
+.world-reel-cta:hover,
+.world-reel-cta:focus-visible {
+  background: var(--reel-champagne);
+  color: #0b0b0e;
+  transform: translateY(-2px);
+  box-shadow: 0 18px 40px -12px rgba(226, 191, 143, 0.38);
+}
+.world-reel-cta:hover .world-reel-cta-arrow,
+.world-reel-cta:focus-visible .world-reel-cta-arrow {
+  transform: translateX(4px);
+}
+.world-reel-cta:focus-visible {
+  outline: 2px solid var(--reel-champagne);
+  outline-offset: 3px;
+}
+
+[dir="rtl"] .world-reel-cta-arrow {
+  transform: scaleX(-1);
+}
+[dir="rtl"] .world-reel-cta:hover .world-reel-cta-arrow,
+[dir="rtl"] .world-reel-cta:focus-visible .world-reel-cta-arrow {
+  transform: scaleX(-1) translateX(4px);
+}
+[dir="rtl"] .world-reel-title {
+  font-style: normal;
+  letter-spacing: 0;
+}
+[dir="rtl"] .world-reel-title em {
+  font-style: normal;
+}
+[dir="rtl"] .world-reel-kicker {
+  letter-spacing: 0.08em;
+}
+
+/* Tablet & mobile: full footage at its native ratio, copy below it. */
+@media (max-width: 1100px) {
+  .world-reel-stage {
+    min-height: 0;
+    aspect-ratio: 2206 / 946;
+  }
+  .world-reel-veil {
+    background: radial-gradient(ellipse 120% 90% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.5) 100%);
+    box-shadow: inset 0 0 70px 12px rgba(0, 0, 0, 0.55);
+  }
+  .world-reel-stage {
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 72%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 72%, transparent 100%);
+  }
+  .world-reel-shadow {
+    top: -10vh;
+    height: calc(10vh + 20%);
+  }
+  .world-reel-copy {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: auto;
+    max-width: 36rem;
+    margin: -1.5rem auto 0;
+    padding: 0 1.4rem 3.4rem;
+    transform: none;
+    text-align: center;
+  }
+  .world-reel-kicker {
+    justify-content: center;
+  }
+  .world-reel-title {
+    font-size: clamp(1.85rem, 6.4vw, 2.7rem);
+  }
+  .world-reel-lede {
+    margin-inline: auto;
+  }
+  .world-reel {
+    background: linear-gradient(
+      180deg,
+      var(--reel-ink) 0%,
+      rgba(7, 7, 10, 0) 18%,
+      transparent 55%,
+      rgba(11, 11, 14, 0.72) 100%
+    );
+  }
+}
+
+/* Phones: vertical master; copy rises over its empty lower half. */
+@media (max-width: 760px) {
+  .world-reel-stage {
+    aspect-ratio: 1080 / 1920;
+    background: url("/video/movil-poster.webp") center top / cover no-repeat;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 8%, #000 86%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 8%, #000 86%, transparent 100%);
+  }
+  .world-reel-video {
+    max-width: none;
+    object-position: center top;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .world-reel-veil {
+    background: linear-gradient(180deg, transparent 40%, rgba(7, 7, 10, 0.45) 62%, rgba(7, 7, 10, 0.7) 100%);
+    box-shadow: inset 0 0 60px 10px rgba(0, 0, 0, 0.5);
+  }
+  .world-reel-copy {
+    margin-top: calc(-177.78vw * 0.47);
+    padding: 0 1.35rem 3.2rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .world-reel-kicker {
+    letter-spacing: 0.2em;
+    gap: 0.7rem;
+  }
+  .world-reel-cta {
+    padding: 0.9rem 1.2rem;
+    letter-spacing: 0.16em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .world-reel-seam::after,
+  .world-reel-cta,
+  .world-reel-cta-arrow {
+    animation: none;
+    transition: none;
+  }
+}
