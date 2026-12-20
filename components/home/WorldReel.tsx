@@ -8,17 +8,29 @@ import { loc } from "@/lib/i18n/loc";
 
 const MOBILE_QUERY = "(max-width: 760px)";
 
+/* The files are baked forward + reversed; the turnarounds sit at 0, mid and end. */
+const TURN_WINDOW = 0.95;
+const MIN_RATE = 0.28;
+
+function turnaroundRate(time: number, duration: number) {
+  const mid = duration / 2;
+  const distance = Math.min(time, Math.abs(mid - time), duration - time);
+  const x = Math.min(1, Math.max(0, distance / TURN_WINDOW));
+  const eased = x * x * (3 - 2 * x);
+  return MIN_RATE + (1 - MIN_RATE) * eased;
+}
+
 const variants = {
   wide: {
-    av1: "/video/videomundo-av1.webm",
-    h264: "/video/videomundo-h264.mp4",
+    av1: "/video/videomundo-loop-av1.webm",
+    h264: "/video/videomundo-loop-h264.mp4",
     poster: "/video/videomundo-poster.webp",
     width: 2206,
     height: 946,
   },
   tall: {
-    av1: "/video/movil-av1.webm",
-    h264: "/video/movil-h264.mp4",
+    av1: "/video/movil-loop-av1.webm",
+    h264: "/video/movil-loop-h264.mp4",
     poster: "/video/movil-poster.webp",
     width: 1080,
     height: 1920,
@@ -58,7 +70,31 @@ export function WorldReel({ locale }: { locale: string }) {
       { threshold: 0.15 },
     );
     observer.observe(video);
-    return () => observer.disconnect();
+
+    let frame = 0;
+    const tick = () => {
+      const { currentTime, duration } = video;
+      if (Number.isFinite(duration) && duration > 0) {
+        const rate = turnaroundRate(currentTime, duration);
+        if (Math.abs(video.playbackRate - rate) > 0.01) video.playbackRate = rate;
+      }
+      frame = requestAnimationFrame(tick);
+    };
+    const start = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(tick);
+    };
+    const stop = () => cancelAnimationFrame(frame);
+    video.addEventListener("playing", start);
+    video.addEventListener("pause", stop);
+    if (!video.paused) start();
+
+    return () => {
+      observer.disconnect();
+      stop();
+      video.removeEventListener("playing", start);
+      video.removeEventListener("pause", stop);
+    };
   }, [variant]);
 
   const media = variant ? variants[variant] : null;
